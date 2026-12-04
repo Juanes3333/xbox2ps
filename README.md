@@ -2,7 +2,20 @@
 
 # xbox2ps
 
-**Use an Xbox controller, or a keyboard and mouse, in PS Remote Play on Windows.**
+**Use an Xbox controller, a DualShock 4 over Bluetooth, or a keyboard and mouse, in PS Remote Play on Windows.**
+
+## What this fork adds: DualShock 4 without a cable
+
+This is a fork of [VladTPG/xbox2ps](https://github.com/VladTPG/xbox2ps). PS Remote Play only takes a DualShock 4 that's plugged in over USB. With this fork you can play with it **over Bluetooth**: xbox2ps reads the real controller and plays it through the virtual DualSense.
+
+- Buttons, d-pad, both sticks, both analog triggers, PS and touchpad click are passed through.
+- Both DualShock 4 models (`054C:05C4` and `054C:09CC`) are recognised.
+- The DS4 takes the first controller slot, so profiles, remapping, combos and the live preview work with it as they do with an Xbox pad. In the app it shows up as the **Xbox** controller, and Cross/Circle/Square/Triangle count as A/B/X/Y.
+- **Not yet:** rumble, touchpad swipes and gyro.
+
+To use it: set up VIIPER as described below (the `dev-snapshot` build), pair the DS4 in Windows' Bluetooth settings (hold **Share + PS** until the light bar flashes), [build this fork](#building-from-source), press **Start mapping**, then open PS Remote Play. Close DS4Windows and similar tools first.
+
+> **En español:** este fork permite jugar en PS Remote Play con un mando de PS4 por Bluetooth, sin cable. Instala VIIPER (`dev-snapshot`), empareja el mando (**Share + PS**), compila el proyecto, abre xbox2ps, pulsa **Start mapping** y luego abre PS Remote Play. Cierra antes DS4Windows. Aún no tiene vibración, deslizamiento del touchpad ni giroscopio.
 
 Sony's PS Remote Play app for PC only accepts PlayStation controllers. xbox2ps reads your Xbox controller, or your keyboard and mouse, and plays them through a virtual DualSense (PS5 controller), so Remote Play sees a real-looking PlayStation pad. It works with games that want a DualSense too.
 
@@ -25,7 +38,7 @@ The older free tools stopped working with Remote Play in 2023. Remote Play 6 and
 
 ## Setup
 
-You need Windows 10 or 11, and an Xbox controller (Xbox One, Series X|S, or Xbox 360, on USB or Bluetooth) or a keyboard and mouse.
+You need Windows 10 or 11, and an Xbox controller (Xbox One, Series X|S, or Xbox 360, on USB or Bluetooth), a DualShock 4, or a keyboard and mouse.
 
 ### 1. Install VIIPER (once)
 
@@ -42,7 +55,7 @@ VIIPER creates the virtual DualSense. It's a separate project, installed separat
 
 ### 2. Run xbox2ps
 
-1. Download `xbox2ps.exe` from this project's releases and run it. It's a single file and needs no installer. Windows SmartScreen may warn you because the file isn't code-signed: choose **More info → Run anyway**.
+1. [Build this fork](#building-from-source) and run `dist\xbox2ps.exe`. (The original project's releases don't include DualShock 4 support.) It's a single file and needs no installer. Windows SmartScreen may warn you because the file isn't code-signed: choose **More info → Run anyway**.
 2. Connect your Xbox controller. To play with the keyboard and mouse instead (or as well), see [Keyboard and mouse](#keyboard-and-mouse).
 3. Press **Start mapping**. The status dots should turn green:
 
@@ -144,7 +157,7 @@ dotnet publish src/xbox2ps -c Release -o dist
 
 | Project | What's in it |
 |---|---|
-| `src/Xbox2Ps.Core` | XInput, keyboard and mouse input, the VIIPER client, profiles, the mapper and the mapping loop. No UI. |
+| `src/Xbox2Ps.Core` | XInput, the DualShock 4 HID reader, keyboard and mouse input, the VIIPER client, profiles, the mapper and the mapping loop. No UI. |
 | `src/xbox2ps` | The WPF app. |
 | `tests/Xbox2Ps.Tests` | The tests, including one that checks the default profile matches the original console version byte for byte. |
 
@@ -154,7 +167,8 @@ xbox2ps is free. If it saved you from buying a DualSense, consider supporting de
 
 ## Credits and license
 
-- **xbox2ps** is released under the [MIT license](LICENSE).
+- **xbox2ps** is by Cojan ([VladTPG](https://github.com/VladTPG/xbox2ps)) and released under the [MIT license](LICENSE).
+- **[HidSharp](https://www.nuget.org/packages/HidSharp)** is used to read the DualShock 4.
 - **[VIIPER](https://github.com/Alia5/VIIPER)** by Alia5 provides the virtual USB DualSense. It's licensed under GPL-3.0, installed separately and not bundled with xbox2ps. xbox2ps talks to it over its local network API.
 
 xbox2ps isn't affiliated with, endorsed by or sponsored by Sony Interactive Entertainment or Microsoft. PlayStation, DualSense and PS Remote Play are trademarks of Sony Interactive Entertainment. Xbox is a trademark of Microsoft.
