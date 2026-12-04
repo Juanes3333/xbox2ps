@@ -13,9 +13,9 @@ This is a fork of [VladTPG/xbox2ps](https://github.com/VladTPG/xbox2ps). PS Remo
 - The DS4 takes the first controller slot, so profiles, remapping, combos and the live preview work with it as they do with an Xbox pad. In the app it shows up as the **Xbox** controller, and Cross/Circle/Square/Triangle count as A/B/X/Y.
 - **Not yet:** rumble, touchpad swipes and gyro.
 
-To use it: set up VIIPER as described below (the `dev-snapshot` build), pair the DS4 in Windows' Bluetooth settings (hold **Share + PS** until the light bar flashes), [build this fork](#building-from-source), press **Start mapping**, then open PS Remote Play. Close DS4Windows and similar tools first.
+To use it: set up VIIPER as described below (the `dev-snapshot` build), pair the DS4 in Windows' Bluetooth settings (hold **Share + PS** until the light bar flashes), run `xbox2ps.exe` from [Releases](https://github.com/Juanes3333/xbox2ps/releases), press **Start mapping**, then open PS Remote Play. Close DS4Windows and similar tools first.
 
-> **En español:** este fork permite jugar en PS Remote Play con un mando de PS4 por Bluetooth, sin cable. Instala VIIPER (`dev-snapshot`), empareja el mando (**Share + PS**), compila el proyecto, abre xbox2ps, pulsa **Start mapping** y luego abre PS Remote Play. Cierra antes DS4Windows. Aún no tiene vibración, deslizamiento del touchpad ni giroscopio.
+> **En español:** este fork permite jugar en PS Remote Play con un mando de PS4 por Bluetooth, sin cable. Instala VIIPER (`dev-snapshot`), empareja el mando (**Share + PS**), descarga `xbox2ps.exe` de [Releases](https://github.com/Juanes3333/xbox2ps/releases), ábrelo, pulsa **Start mapping** y luego abre PS Remote Play. Cierra antes DS4Windows. Aún no tiene vibración, deslizamiento del touchpad ni giroscopio.
 
 Sony's PS Remote Play app for PC only accepts PlayStation controllers. xbox2ps reads your Xbox controller, or your keyboard and mouse, and plays them through a virtual DualSense (PS5 controller), so Remote Play sees a real-looking PlayStation pad. It works with games that want a DualSense too.
 
@@ -55,7 +55,7 @@ VIIPER creates the virtual DualSense. It's a separate project, installed separat
 
 ### 2. Run xbox2ps
 
-1. [Build this fork](#building-from-source) and run `dist\xbox2ps.exe`. (The original project's releases don't include DualShock 4 support.) It's a single file and needs no installer. Windows SmartScreen may warn you because the file isn't code-signed: choose **More info → Run anyway**.
+1. Download `xbox2ps.exe` from [this fork's releases](https://github.com/Juanes3333/xbox2ps/releases) and run it. (The original project's releases don't include DualShock 4 support.) It's a single file and needs no installer. Windows SmartScreen may warn you because the file isn't code-signed: choose **More info → Run anyway**.
 2. Connect your Xbox controller. To play with the keyboard and mouse instead (or as well), see [Keyboard and mouse](#keyboard-and-mouse).
 3. Press **Start mapping**. The status dots should turn green:
 
